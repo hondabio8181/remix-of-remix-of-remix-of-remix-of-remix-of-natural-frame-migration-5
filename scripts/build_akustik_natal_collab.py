@@ -16,7 +16,7 @@ ITEM, ITEM_WHO, ITEM_NORMAL, ITEM_DISKON = 'KERATIN SMOOTHING', 'Khusus Cewek', 
 CARD_Y, CARD_H, CARD_W, CARD_M = 1500, 480, 640, 60          # top row, height, width and side margin of the promo cards
 TITLE, SCRIPT = 'AKUSTIK', 'Malam Natal'
 DATE, TIME = 'Jumat, 25 Desember 2026', '17.00 – selesai'
-WITH = os.environ.get('WITH', 'Bersama Si Mata Kaca')         # the page version passes the DJ's name here as well
+WITH = os.environ.get('WITH', 'Bersama Si Mata Kaca')         # the page version passes WITH='Bersama Si Mata Kaca & DJ HEALZ'
 OPEN = 'Terbuka untuk Umum'                                 # pill beside the performer's name ('' leaves it out)
 PHOTO = 'bg.png'
 P_FACE = (.12, .30)                                         # share of the cut-out's height that holds the face, used to centre the head
