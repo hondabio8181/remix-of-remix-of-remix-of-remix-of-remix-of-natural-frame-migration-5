@@ -183,3 +183,4 @@
 - [x] Konten lucu Beauty: slide ketujuh "Normal" (jalan biasa, tanpa kejadian di depan) setelah slide Salju
 - [x] Akustik Malam Natal: foto DJ (kiriman owner) dipasang berdampingan dengan Si Mata Kaca
 - [x] Akustik Malam Natal: nama DJ HEALZ ditulis di samping Si Mata Kaca
+- [x] Akustik Malam Natal: label "Bagi-bagi Angpau" di kanan judul

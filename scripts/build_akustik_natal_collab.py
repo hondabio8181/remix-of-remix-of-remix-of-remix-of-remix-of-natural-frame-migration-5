@@ -17,6 +17,7 @@ CARD_Y, CARD_H, CARD_W, CARD_M = 1500, 480, 640, 60          # top row, height, 
 TITLE, SCRIPT = 'AKUSTIK', 'Malam Natal'
 DATE, TIME = 'Jumat, 25 Desember 2026', '17.00 – selesai'
 WITH = os.environ.get('WITH', 'Bersama Si Mata Kaca')         # the page version passes WITH='Bersama Si Mata Kaca & DJ HEALZ'
+BONUS, BONUS_POS, BONUS_ROT = ('Bagi-bagi', 'ANGPAU'), (1908, 770), 9   # tilted red-envelope badge right of the title (BONUS = None leaves it out)
 OPEN = 'Terbuka untuk Umum'                                 # pill beside the performer's name ('' leaves it out)
 PHOTO = 'bg.png'
 P_FACE = (.12, .30)                                         # share of the cut-out's height that holds the face, used to centre the head
@@ -79,6 +80,14 @@ else:
     glow(lambda g: g.text((CX, SY), SCRIPT, font=sf, fill=255, anchor='mm', stroke_width=14), (8, 12), 8, .95)
     d = ImageDraw.Draw(img); d.text((CX, SY), SCRIPT, font=sf, fill=(255, 250, 244), anchor='mm', stroke_width=14, stroke_fill=NIGHT)
     d.text((CX, SY), SCRIPT, font=sf, fill=(255, 250, 244), anchor='mm')
+if BONUS:
+    RED, bw_, bh_ = (200, 22, 36), 400, 300
+    lay = Image.new('RGBA', (bw_ + 40, bh_ + 40), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+    ld.rounded_rectangle((20, 20, 20 + bw_, 20 + bh_), radius=46, fill=RED, outline=YELLOW, width=8)
+    ld.text((20 + bw_ / 2, 20 + 84), BONUS[0], font=F('dmsans', 62, 800), fill=(255, 250, 244), anchor='mm')
+    ld.text((20 + bw_ / 2, 20 + 194), BONUS[1], font=F2('anton', 108), fill=YELLOW, anchor='mm')
+    lay = lay.rotate(BONUS_ROT, Image.BICUBIC, expand=True); bp = (BONUS_POS[0] - lay.width // 2, BONUS_POS[1] - lay.height // 2)
+    shadow(img, lay.getchannel('A'), (bp[0] + 10, bp[1] + 16), 14, .85, (0, 0, 0)); img.paste(lay, bp, lay); d = ImageDraw.Draw(img)
 # date and hours side by side, performer underneath
 pf = F('dmsans', 62, 700); dw, tw = d.textlength(DATE, font=pf), d.textlength(TIME, font=pf); gap, pad, y = 40, 64, PY
 x = CX - (dw + tw + 4 * pad + gap) / 2
