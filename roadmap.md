@@ -184,3 +184,5 @@
 - [x] Akustik Malam Natal: foto DJ (kiriman owner) dipasang berdampingan dengan Si Mata Kaca
 - [x] Akustik Malam Natal: nama DJ HEALZ ditulis di samping Si Mata Kaca
 - [x] Akustik Malam Natal: label "Bagi-bagi Angpau" di kanan judul
+
+- [x] Booth nail art: mockup stiker tanpa meja kompor, latar diganti tempat yang bagus
