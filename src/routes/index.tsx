@@ -18,7 +18,7 @@ import story from "@/assets/ggs-story-reservasi-nail-menyatu-halus.png";
 import kolab from "@/assets/ggs-beauty-cowok-libur-kolaborasi.png";
 import cowok from "@/assets/ggs-cowok-libur-latar-foto.png";
 import beforeAfterCowok from "@/assets/ggs-cowok-before-after-potongan.png";
-import beforeAfterTaperFringe from "@/assets/ggs-cowok-before-after-taper-fringe.png";
+import beforeAfterTaperFringe from "@/assets/ggs-cowok-before-after-taper-fringe-judul.png";
 import dokumentasi from "@/assets/ggs-beauty-dokumentasi-lembut.png";
 import majalah1 from "@/assets/ggs-beauty-majalah-lembut-01-nail.png";
 import majalah2 from "@/assets/ggs-beauty-majalah-lembut-02-hair.png";

@@ -9,8 +9,8 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 OUT, BEFORE, AFTER = sys.argv[1:4]
 FRAME = os.environ.get('FRAME', 'src/assets/ggs-cowok-libur-latar-foto.png')
 FONTS = os.environ.get('FONTS', '/tmp/ba/fonts/')
-ART = os.environ.get('JUDUL_ART', 'src/assets/ggs-judul-oldschool.png')   # AI block lettering (transparent PNG) for the title, used when NAMA is OLDSCHOOL
-ART_W, ART_Y = 940, 500
+ART = os.environ.get('JUDUL_ART', 'src/assets/ggs-judul-oldschool.png')   # AI block lettering (transparent PNG) for the title, used when NAMA is OLDSCHOOL or JUDUL_ART is set
+ART_W, ART_Y = int(os.environ.get('ART_W', 940)), int(os.environ.get('ART_Y', 500))
 HEAD, TITLE_A, TITLE_B = os.environ.get('NAMA', 'OLDSCHOOL'), 'BEFORE', 'AFTER'
 TAG = 'Potong rapi di GGS Barber'
 OX = (int(os.environ.get('OX_BEFORE', 170)), int(os.environ.get('OX_AFTER', 80)))   # horizontal crop offset per photo
@@ -68,7 +68,7 @@ img.paste(Image.new('RGB', (W, 570), (8, 8, 8)), (0, 0), key)
 
 # title under the logos
 d = ImageDraw.Draw(img)
-if HEAD == 'OLDSCHOOL' and os.path.exists(ART):
+if (HEAD == 'OLDSCHOOL' or 'JUDUL_ART' in os.environ) and os.path.exists(ART):
     # AI-drawn block lettering with its own transparency; small see-through slivers between letters are filled as shadow
     from scipy import ndimage
     a = np.asarray(Image.open(ART).convert('RGBA')).copy()
