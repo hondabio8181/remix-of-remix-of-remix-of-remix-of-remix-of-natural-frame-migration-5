@@ -20,7 +20,7 @@ WITH = os.environ.get('WITH', 'Bersama Si Mata Kaca')         # the page version
 OPEN = 'Terbuka untuk Umum'                                 # pill beside the performer's name ('' leaves it out)
 PHOTO = 'bg.png'
 P_FACE = (.12, .30)                                         # share of the cut-out's height that holds the face, used to centre the head
-PERSON2 = os.environ.get('PERSON2')                         # optional second cut-out (the DJ): both then stand side by side under one row of wide promo cards
+PERSON2 = os.environ.get('PERSON2')                         # optional second cut-out (the DJ, src/assets/ggs-dj-potongan.png): both then stand side by side under one row of wide promo cards
 P2_W, P2_TOP, P2_FACE, P2_CX, P1_CX = 1150, 1716, (.03, .13), 1540, 640
 PERSON, P_W, P_TOP = os.environ.get('PERSON'), (1080 if PERSON2 else 1260), (1700 if PERSON2 else 1430)     # optional cut-out performer (RGBA): width and top row; the pills then sit under the title, above the head (TATA_ORANG=1 gives that layout without the cut-out)
 YELLOW, NIGHT = (255, 205, 40), (14, 12, 12)
@@ -111,12 +111,12 @@ if PROMO_KICKER and PERSON2:                                   # two people: wid
             d.text((x0 + 450, y0 + 138), ALL_WHAT, font=F('dmsans', 62, 800), fill=(255, 250, 244), anchor='lm')
             d.text((x0 + 450, y0 + 208), PROMO_UNTIL, font=F('dmsans', 36, 600), fill=GL, anchor='lm')
         else:
-            lx, rx = x0 + 270, x0 + 735
+            lx, rx = x0 + 262, x0 + 752
             d.text((lx, y0 + 70), ITEM, font=F('dmsans', 44, 800), fill=(255, 250, 244), anchor='mm')
             d.text((lx, y0 + 128), ITEM_WHO, font=F('dmsans', 36, 600), fill=GL, anchor='mm')
             nf = F('dmsans', 46, 600); nt = f'Rp {ITEM_NORMAL}'; nw = d.textlength(nt, font=nf)
             d.text((lx, y0 + 200), nt, font=nf, fill=(190, 180, 176), anchor='mm'); d.line((lx - nw / 2 - 12, y0 + 203, lx + nw / 2 + 12, y0 + 203), fill=ROSE, width=6)
-            d.text((rx, y0 + 104), f'Rp {harga_promo(ITEM_NORMAL, ITEM_DISKON)}', font=F('dmsans', 84, 800), fill=YELLOW, anchor='mm')
+            d.text((rx, y0 + 104), f'Rp {harga_promo(ITEM_NORMAL, ITEM_DISKON)}', font=F('dmsans', 76, 800), fill=YELLOW, anchor='mm')
             bt = f'DISKON {round(ITEM_DISKON * 100)}%'; bf = F('dmsans', 38, 800); bw = d.textlength(bt, font=bf)
             d.rounded_rectangle((rx - bw / 2 - 40, y0 + 172, rx + bw / 2 + 40, y0 + 232), radius=30, fill=ROSE); d.text((rx, y0 + 202), bt, font=bf, fill=(255, 255, 255), anchor='mm')
 elif PROMO_KICKER:

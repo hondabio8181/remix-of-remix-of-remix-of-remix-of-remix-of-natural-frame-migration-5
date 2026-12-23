@@ -13,8 +13,8 @@ export function loadPosterImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const image = new Image();
     image.crossOrigin = "anonymous";
-    image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error("Gambar tidak bisa dibuka. Coba foto JPG atau PNG lain."));
+    image.addEventListener("load", () => resolve(image), { once: true });
+    image.addEventListener("error", () => reject(new Error("Gambar tidak bisa dibuka. Coba foto JPG atau PNG lain.")), { once: true });
     image.src = src;
   });
 }

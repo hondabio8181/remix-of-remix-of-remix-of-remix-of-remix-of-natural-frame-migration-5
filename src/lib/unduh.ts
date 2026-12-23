@@ -39,7 +39,7 @@ async function bagikan(blob: Blob, file: string): Promise<boolean> {
     await navigator.share(data);
     return true;
   } catch (e) {
-    return (e as DOMException).name === "AbortError";
+    return e instanceof Error && e.name === "AbortError";
   }
 }
 
