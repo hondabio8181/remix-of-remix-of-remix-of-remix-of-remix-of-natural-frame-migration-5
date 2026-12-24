@@ -16,7 +16,7 @@ ITEM, ITEM_WHO, ITEM_NORMAL, ITEM_DISKON = 'KERATIN SMOOTHING', 'Khusus Cewek', 
 CARD_Y, CARD_H, CARD_W, CARD_M = 1500, 480, 640, 60          # top row, height, width and side margin of the promo cards
 TITLE, SCRIPT = 'AKUSTIK', 'Malam Natal'
 DATE, TIME = 'Jumat, 25 Desember 2026', '17.00 – selesai'
-WITH = os.environ.get('WITH', 'Bersama Si Mata Kaca')         # the page version passes WITH='Bersama Si Mata Kaca & DJ HEALZ'
+WITH = os.environ.get('WITH', 'Bersama Simatakaca')           # the page version passes WITH='Bersama Simatakaca & DJ HEALZ' (the owner writes the name as one word)
 BONUS, BONUS_POS, BONUS_ROT = ('Bagi-bagi', 'ANGPAU'), (1908, 770), 9   # tilted red-envelope badge right of the title (BONUS = None leaves it out)
 OPEN = 'Terbuka untuk Umum'                                 # pill beside the performer's name ('' leaves it out)
 PHOTO = 'bg.png'

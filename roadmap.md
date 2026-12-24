@@ -188,3 +188,4 @@
 - [x] Booth nail art: mockup stiker tanpa meja kompor, latar diganti tempat yang bagus
 - [x] Poster Before/After Cowok "Taper x Fringe" dari dua foto owner, slide baru di grup Hasil Potong Cowok
 - [x] Before/After Taper x Fringe: judul huruf balok bergerigi seperti poster Oldschool (TAPER putih, x dan FRINGE emas)
+- [x] Akustik Malam Natal: nama penampil ditulis gabung "Simatakaca"
