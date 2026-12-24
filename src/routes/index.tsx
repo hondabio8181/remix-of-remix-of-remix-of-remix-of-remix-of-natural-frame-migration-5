@@ -66,7 +66,7 @@ import contactCenter from "@/assets/ggs-contact-center-beauty-barber.png";
 import jamBuka from "@/assets/ggs-jam-buka-beauty-barber.png";
 import hariIbu from "@/assets/ggs-hari-ibu-beauty-barber.png";
 import akustikNatal from "@/assets/ggs-akustik-malam-natal-simatakaca-beauty-barber.png";
-import storyAkustik from "@/assets/ggs-story-akustik-malam-natal-beauty-barber.png";
+import storyAkustik from "@/assets/ggs-story-akustik-malam-natal-penuh-beauty-barber.png";
 import notaNail from "@/assets/ggs-beauty-nota-nail-art-a4.png";
 import formulirCustomer from "@/assets/ggs-beauty-formulir-customer-a4.png";
 import kalender2027 from "@/assets/ggs-beauty-kalender-2027.png";

@@ -1,4 +1,4 @@
-"""GGS Beauty x GGS Barber "Akustik Malam Natal" event feed, 2160x2880: one dark stage photo fills the whole poster;
+"""GGS Beauty x GGS Barber "Akustik Malam Natal" event feed, 2160x2880 (env STORY=1: the Story, 2160x3840, same parts spread over the full height): one dark stage photo fills the whole poster;
 the brand row is keyed off the collab paper header and recoloured for the dark photo, and the two-brand footer comes
 from build_contact_center_collab.py (above its "# --- content" marker). On top: a big yellow title, the date, the
 hours and the performer. Run with COLLAB_DIR holding collab.png, fonts/ (dmsans, anton, yellowtail TTFs) and the
@@ -22,17 +22,25 @@ OPEN = 'Terbuka untuk Umum'                                 # pill beside the pe
 PHOTO = 'bg.png'
 P_FACE = (.12, .30)                                         # share of the cut-out's height that holds the face, used to centre the head
 PERSON2 = os.environ.get('PERSON2')                         # optional second cut-out (the DJ, src/assets/ggs-dj-potongan.png): both then stand side by side under one row of wide promo cards
-P2_W, P2_TOP, P2_FACE, P2_CX, P1_CX = 1150, 1716, (.03, .13), 1540, 640
-PERSON, P_W, P_TOP = os.environ.get('PERSON'), (1080 if PERSON2 else 1260), (1700 if PERSON2 else 1430)     # optional cut-out performer (RGBA): width and top row; the pills then sit under the title, above the head (TATA_ORANG=1 gives that layout without the cut-out)
+STORY = bool(os.environ.get('STORY'))                       # STORY=1: the same poster drawn natively at 2160x3840, brand row at the top edge, footer at the bottom edge, people larger
+P2_W, P2_TOP, P2_FACE, P2_CX, P1_CX = (1437, 1960, (.03, .13), 1530, 620) if STORY else (1150, 1716, (.03, .13), 1540, 640)
+PERSON, P_W, P_TOP = os.environ.get('PERSON'), ((1350 if STORY else 1080) if PERSON2 else 1260), ((1940 if STORY else 1700) if PERSON2 else 1430)     # optional cut-out performer (RGBA): width and top row; the pills then sit under the title, above the head (TATA_ORANG=1 gives that layout without the cut-out)
 YELLOW, NIGHT = (255, 205, 40), (14, 12, 12)
 ART = os.environ.get('JUDUL_ART', os.path.join(HERE, '../src/assets/ggs-judul-akustik-malam-natal.png'))   # AI lettering of both title lines (transparent PNG); set JUDUL_ART='' for the font title
-ART_W, ART_Y = 1180, 545
+ART_W, ART_Y, ART_CX = (1500, 600, 940) if STORY else (1180, 545, CX)
+SHADE = [0, 520, 2100, 2600] if STORY else [0, 520, 1900, 2300]   # rows where the photo's darkening changes strength
+if STORY:                                    # taller canvas: BASE's header rows stay on top, its footer (and the footer masks) move down to the bottom edge
+    FH, H = H, 3840; BONUS_POS = (1908, 890)
+    BG_DX = int(os.environ.get('BG_DX', -360))  # the taller crop is wider than the canvas: slide the photo left so its stage microphone stands between the two heads (centred it sat on the DJ's head, slid right the guitar ran behind Simatakaca's head)
+    def turun(m):
+        n = Image.new(m.mode, (W, H), 0); n.paste(m.crop((0, 0, W, 600)), (0, 0)); n.paste(m.crop((0, 2300, W, FH)), (0, 2300 + H - FH)); return n
+    base, both, med = turun(base), turun(both), turun(med); ys = np.arange(H, dtype=np.float32); img = Image.new('RGB', (W, H), NIGHT)
 HDR = 520                                    # the brand row (logos, wordmarks) sits above this line, straight on the photo
 p = Image.open(DIR + PHOTO).convert('RGB'); k = max(W / p.width, H / p.height)
 p = tajam(p.resize((round(p.width * k), round(p.height * k)), Image.LANCZOS), 1.0, 60, 2)
-p = p.crop(((p.width - W) // 2, p.height - H, (p.width - W) // 2 + W, p.height))
+bx0 = (p.width - W) // 2 - (BG_DX if STORY else 0); p = p.crop((bx0, p.height - H, bx0 + W, p.height))
 # darken behind the brand row and the words so they read on any photo
-sh = np.interp(ys, [0, HDR, 1900, 2300, H], [.78, .62, .5, 0, 0])[:, None, None]
+sh = np.interp(ys, SHADE + [H], [.78, .62, .5, 0, 0])[:, None, None]
 p = Image.fromarray((np.asarray(p, np.float32) * (1 - sh) + np.array(NIGHT, np.float32) * sh).astype(np.uint8))
 hdr = base.crop((0, 0, W, HDR - 10)); img.paste(p, (0, 0))
 def orang(path, w, top, face, cx):
@@ -67,12 +75,12 @@ def glow(draw_fn, off, blur, strength):
 ts = 620
 while d.textlength(TITLE, font=F2('anton', ts)) > 1860: ts -= 6
 tf = F2('anton', ts)
-TY, SY, PY, WY = (930, 1235, 1135, 1305) if PERSON or os.environ.get('TATA_ORANG') else (1010, 1370, 1650, 1830)
+TY, SY, PY, WY = (930, 1235, 1350, 1540) if STORY else (930, 1235, 1135, 1305) if PERSON or os.environ.get('TATA_ORANG') else (1010, 1370, 1650, 1830)
 if PERSON: ts = 540; tf = F2('anton', ts)
 if ART and os.path.exists(ART):
     art = Image.open(ART).convert('RGBA'); art = art.resize((ART_W, round(art.height * ART_W / art.width)), Image.LANCZOS)
-    am = Image.new('L', (W, H), 0); am.paste(art.getchannel('A'), (CX - ART_W // 2, ART_Y))
-    shadow(img, am, (12, 16), 12, .9, (0, 0, 0)); img.paste(art, (CX - ART_W // 2, ART_Y), art); d = ImageDraw.Draw(img)
+    am = Image.new('L', (W, H), 0); am.paste(art.getchannel('A'), (ART_CX - ART_W // 2, ART_Y))
+    shadow(img, am, (12, 16), 12, .9, (0, 0, 0)); img.paste(art, (ART_CX - ART_W // 2, ART_Y), art); d = ImageDraw.Draw(img)
 else:
     glow(lambda g: g.text((CX, TY), TITLE, font=tf, fill=255, anchor='mm'), (14, 18), 10, .9)
     ImageDraw.Draw(img).text((CX, TY), TITLE, font=tf, fill=YELLOW, anchor='mm')

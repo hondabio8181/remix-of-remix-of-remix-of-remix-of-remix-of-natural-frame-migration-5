@@ -190,3 +190,4 @@
 - [x] Before/After Taper x Fringe: judul huruf balok bergerigi seperti poster Oldschool (TAPER putih, x dan FRINGE emas)
 - [x] Akustik Malam Natal: nama penampil ditulis gabung "Simatakaca"
 - [x] Akustik Malam Natal: versi Story Instagram 9:16 (2160 x 3840), slide baru di Promo Bersama
+- [x] Story Akustik Malam Natal: penuh satu layar, logo di tepi atas dan kontak di tepi bawah (bukan poster feed di tengah)
