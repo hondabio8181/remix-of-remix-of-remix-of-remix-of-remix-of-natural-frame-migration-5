@@ -1,7 +1,8 @@
 """GGS Beauty x GGS Barber "Merry Christmas" greeting, 2160x2880: a cartoon Santa leans out of an Instagram post,
 his arm crossing the white caption bar into the cartoon salon below, where he pulls a customer's hair straight up with a flat iron.
-The square picture (PHOTO, AI-made, with a blank white bar) sits between the lifted paper header and the two-brand
-footer (build_contact_center_collab.py above its "# --- content" marker); the title on the empty red side and the
+The square picture (PHOTO, AI-made, with a blank white bar) fills the poster above the two-brand
+footer, its red continued to the top edge with the brand row keyed straight onto it (no paper header band;
+the footer comes from build_contact_center_collab.py above its "# --- content" marker); the title on the empty red side and the
 Instagram icons and caption on the bar are drawn here, the caption only on the bar's white pixels so the arm
 stays in front of it. Run with COLLAB_DIR holding collab.png, fonts/ (playfair, playfair-italic, dmsans) and the
 PHOTO file (the 1024 picture enlarged by perbesar_foto.py with crop ratio 1); the output path is the first argument."""
@@ -11,30 +12,41 @@ PHOTO = os.environ.get('PHOTO', 'santa-feed.png')
 KICKER, LEAD, TITLE = '2 5   D E S E M B E R   2 0 2 6', 'Merry', 'Christmas'
 SIGN = ('dari keluarga', 'GGS Beauty & GGS Barber')
 ACCOUNT, CAPTION = 'ggsbeauty.hair.co', ('Ho ho ho!', 'Santa mampir nyatok dulu…')   # two short lines that end left of Santa's arm
-TOP = 470                                      # the picture starts under the header
+TOP = 480                                      # the picture starts here; its top row of red is continued up to the poster's top edge, so the brand row sits on the same red (no paper band)
+HDR = 520                                      # the brand row (logos, wordmarks) sits above this line
 BAR = (352 / 1024, 524 / 1024)                 # the white bar's rows in the picture, as fractions of its height
-TX, TW = 110, 740                              # left edge and widest line of the title block (the empty red side)
 CREAM, YEL = (255, 244, 232), (255, 214, 120)
+TX, TW = 110, 740                              # left edge and widest line of the title block (the empty red side)
 p = Image.open(DIR + PHOTO).convert('RGB').resize((W, W), Image.LANCZOS)
 pic = Image.new('RGB', (W, H)); pic.paste(p.crop((0, W - 1, W, W)).resize((W, H)), (0, 0)); pic.paste(p, (0, TOP))
-pic.paste(p.crop((0, 0, W, 1)).resize((W, TOP)), (0, 0))
-melt = np.clip((ys - TOP) / 70, 0, 1)[:, None, None]                     # paper header melts into the red
-foot = np.asarray(Image.fromarray(np.maximum(np.asarray(both), np.asarray(med))), np.float32)[:, :, None] / 255
-out = np.asarray(img, np.float32) * (1 - melt) + np.asarray(pic, np.float32) * melt
-img2 = Image.fromarray(out.astype(np.uint8))
+pic.paste(p.crop((0, 0, W, 1)).filter(ImageFilter.GaussianBlur(40)).resize((W, TOP)), (0, 0))   # the picture must have plain red along its whole top edge (Santa's hat fully inside)
+img2 = pic.copy()
+# brand row keyed off BASE's paper header straight onto the red: the round Beauty badge as a disc, the rest by darkness and recoloured light
+hdr = base.crop((0, 0, W, HDR - 10)); L = np.asarray(hdr.convert('L'), np.float32); key = np.clip((228 - L) / 130, 0, 1)
+xs = np.arange(W)[None, :]; yy = np.arange(HDR - 10)[:, None]
+for x0, x1, y0, y1, col in ((560, 1045, 150, 386, BLUSH), (1045, 1110, 150, 400, YEL), (1110, 1620, 150, 372, CREAM),
+                            (700, 1500, 386, 440, BLUSH), (1620, W, 100, HDR - 10, CREAM)):
+    reg = key * ((xs >= x0) & (xs < x1) & (yy >= y0) & (yy < y1))
+    img2.paste(Image.new('RGB', (W, HDR - 10), col), (0, 0), Image.fromarray((reg * 255).astype(np.uint8)))
+bx = np.where((key[:, :560] > .5).any(0))[0]; by = np.where((key[:, :560] > .5).any(1))[0]
+bc, br = ((bx[0] + bx[-1]) // 2, (by[0] + by[-1]) // 2), (bx[-1] - bx[0]) // 2 + 2
+disc = Image.new('L', (W * 2, (HDR - 10) * 2), 0)
+ImageDraw.Draw(disc).ellipse(((bc[0] - br) * 2, (bc[1] - br) * 2, (bc[0] + br) * 2, (bc[1] + br) * 2), fill=255)
+disc = disc.resize((W, HDR - 10), Image.LANCZOS); full = Image.new('L', (W, H), 0); full.paste(disc, (0, 0))
+shadow(img2, full, (0, 8), 26, .5, (40, 0, 8)); img2.paste(hdr, (0, 0), disc)
 shadow(img2, both, (0, -10), 30, .4); shadow(img2, med, (0, 12), 22, .45)
 img2.paste(base, (0, 0), Image.fromarray(np.maximum(np.asarray(both), np.asarray(med)))); img = img2
 d = ImageDraw.Draw(img)
 # title block on the empty red side
 kf = F('dmsans', 40, 700); kw = d.textlength(KICKER, font=kf)
-d.rounded_rectangle((TX, 540, TX + kw + 100, 624), radius=42, outline=YEL, width=4); d.text((TX + 50, 582), KICKER, font=kf, fill=YEL, anchor='lm')
-d.text((TX, 725), LEAD, font=F('playfair-italic', 150, 500), fill=CREAM, anchor='lm')
+d.rounded_rectangle((TX, TOP + 70, TX + kw + 100, TOP + 154), radius=42, outline=YEL, width=4); d.text((TX + 50, TOP + 112), KICKER, font=kf, fill=YEL, anchor='lm')
+d.text((TX, TOP + 255), LEAD, font=F('playfair-italic', 150, 500), fill=CREAM, anchor='lm')
 s = 260
 while d.textlength(TITLE, font=F('playfair', s, 700)) > TW: s -= 4
-d.text((TX, 880), TITLE, font=F('playfair', s, 700), fill=YEL, anchor='lm')
-d.line((TX, 990, TX + 300, 990), fill=CREAM, width=5)
-d.text((TX, 1048), SIGN[0], font=F('dmsans', 44, 500), fill=CREAM, anchor='lm')
-d.text((TX, 1110), SIGN[1], font=F('dmsans', 50, 700), fill=CREAM, anchor='lm')
+d.text((TX, TOP + 410), TITLE, font=F('playfair', s, 700), fill=YEL, anchor='lm')
+d.line((TX, TOP + 520, TX + 300, TOP + 520), fill=CREAM, width=5)
+d.text((TX, TOP + 578), SIGN[0], font=F('dmsans', 44, 500), fill=CREAM, anchor='lm')
+d.text((TX, TOP + 640), SIGN[1], font=F('dmsans', 50, 700), fill=CREAM, anchor='lm')
 # Instagram bar: icons and caption only where the bar is white, so Santa's arm and glove stay in front
 y0, y1 = TOP + round(BAR[0] * W), TOP + round(BAR[1] * W)
 S = 3; ic = Image.new('L', (W * S, H * S), 0); q = ImageDraw.Draw(ic); lw = 9 * S
