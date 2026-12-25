@@ -11,7 +11,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_contac
 PHOTO = os.environ.get('PHOTO', 'santa-feed.png')
 KICKER, LEAD, TITLE = '2 5   D E S E M B E R   2 0 2 6', 'Merry', 'Christmas'
 SIGN = ('dari keluarga', 'GGS Beauty & GGS Barber')
-ACCOUNT, CAPTION = 'ggsbeauty.hair.co', ('Ho ho ho!', 'Santa mampir nyatok dulu…')   # two short lines that end left of Santa's arm
+ACCOUNT, CAPTION = os.environ.get('ACCOUNT', 'ggsbeauty.hair.co'), tuple(os.environ.get('CAPTION', 'Ho ho ho!|Santa mampir nyatok dulu…').split('|'))   # two short lines that end left of Santa's arm
 STORY = bool(os.environ.get('STORY'))          # STORY=1: the Story, 2160x3840: brand row at the top edge, footer at the bottom edge, the picture moved down and the title large in the red above Santa
 TOP = 1440 if STORY else 480                                      # the picture starts here; its top row of red is continued up to the poster's top edge, so the brand row sits on the same red (no paper band)
 HDR = 520                                      # the brand row (logos, wordmarks) sits above this line
