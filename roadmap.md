@@ -199,3 +199,5 @@
 - [x] Poster promo Keratin Smoothing 50% + acara Akustik & DJ Malam Natal (foto pemilik) di Promo Bersama
 - [x] Promo Keratin + Akustik & DJ: foto bulat dan nama Simatakaca serta DJ HEALZ
 - [x] Promo Keratin + Akustik & DJ: promo hanya hari ini (25 Desember 2026), tanpa tulisan sampai akhir tahun
+- [ ] Promo Keratin + Akustik & DJ: foto dibuat ulang dengan AI jadi satu gambar gabungan (pemilik keratin, Simatakaca, DJ HEALZ), bukan foto bulat muka saja
+- [ ] Promo Keratin + Akustik & DJ: wajah pemilik, Simatakaca dan DJ HEALZ di gambar gabungan harus sama dengan foto aslinya
