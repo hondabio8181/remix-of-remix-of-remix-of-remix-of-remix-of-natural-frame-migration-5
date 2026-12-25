@@ -196,3 +196,4 @@
 - [x] Story Merry Christmas (2160x3840) di Promo Bersama
 - [x] Merry Christmas versi cowok (feed + Story) di Promo Bersama
 - [x] Merry Christmas Cowok: header dan footer khusus Barber
+- [x] Poster promo Keratin Smoothing 50% + acara Akustik & DJ Malam Natal (foto pemilik) di Promo Bersama
