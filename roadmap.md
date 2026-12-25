@@ -195,3 +195,4 @@
 - [x] Merry Christmas: Santa memegang catokan dengan benar, merah penuh sampai tepi atas (tanpa pita kertas di bagian logo)
 - [x] Story Merry Christmas (2160x3840) di Promo Bersama
 - [x] Merry Christmas versi cowok (feed + Story) di Promo Bersama
+- [x] Merry Christmas Cowok: header dan footer khusus Barber
