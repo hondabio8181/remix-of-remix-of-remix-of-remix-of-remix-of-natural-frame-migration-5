@@ -193,3 +193,4 @@
 - [x] Story Akustik Malam Natal: penuh satu layar, logo di tepi atas dan kontak di tepi bawah (bukan poster feed di tengah)
 - [x] Poster Merry Christmas gabungan: Santa lucu keluar dari postingan feed (tangan menjulur melewati kolom caption Instagram) sambil nyatok rambut; rambut nyambung dari kepala, Santa tidak melet; ceweknya kartun (pemilik: biar tidak terlalu AI), terpasang di Promo Bersama
 - [x] Merry Christmas: Santa memegang catokan dengan benar, merah penuh sampai tepi atas (tanpa pita kertas di bagian logo)
+- [x] Story Merry Christmas (2160x3840) di Promo Bersama
