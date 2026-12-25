@@ -2,8 +2,8 @@
 big percentage, normal price struck through, promo price from harga_promo()) on a paper veil that melts into the
 owner's salon photo, and the event (title, date, hours, performers) in a dark card on the photo above the footer.
 Frame: build_contact_center_collab.py above its "# --- content" marker. Run with COLLAB_DIR holding collab.png,
-fonts/ (playfair, playfair-italic, dmsans, anton TTFs) and the PHOTO file (src/assets/ggs-keratin-gabungan-ai.png, one AI picture of the owner
-doing keratin with both performers playing in the salon, enlarged by perbesar_foto.py with crop ratio 1.3333); the output path is the first argument."""
+fonts/ (playfair, playfair-italic, dmsans, anton TTFs) and the PHOTO file (src/assets/ggs-keratin-gabungan-ai.png: a collage of the owner's photo and both performers'
+cut-outs blended into one salon scene by AI, enlarged by perbesar_foto.py, with the real faces put back by tempel_wajah.py); the output path is the first argument."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(HERE, 'build_contact_center_collab.py')).read().split('# --- content')[0])
@@ -15,11 +15,11 @@ ITEM, ITEM_WHO, ITEM_NORMAL, ITEM_DISKON = 'Keratin Smoothing', 'Khusus Cewek', 
 EVENT, EVENT_SCRIPT = 'AKUSTIK & DJ', 'Malam Natal'
 DATE, TIME = 'Jumat, 25 Desember 2026', '17.00 – selesai'
 WITH, OPEN = 'Bersama Simatakaca & DJ HEALZ', 'Terbuka untuk Umum'
-PHOTO, PHOTO_Y = os.environ.get('PHOTO', 'gabungan.png'), 960     # photo file in COLLAB_DIR and the poster row of its top edge
+PHOTO, PHOTO_Y = os.environ.get('PHOTO', 'gabungan.png'), 1010    # photo file in COLLAB_DIR and the poster row of its top edge
 VEIL, VEIL_A = [0, 990, 1050, 1150, H], [1, 1, .6, 0, 0]          # paper strength down the poster (row, opacity)
 YELLOW, NIGHT = (255, 205, 40), (14, 12, 12)
 # performers are in the photo itself; each gets a name pill above his head: name, outline colour, pill centre
-PEOPLE = [('Simatakaca', ROSE, (1291, 1345)), ('DJ HEALZ', YELLOW, (1864, 1205))]
+PEOPLE = [('Simatakaca', ROSE, (1541, 1170)), ('DJ HEALZ', YELLOW, (1940, 1199))]
 p = Image.open(DIR + PHOTO).convert('RGB'); p = tajam(p.resize((W, round(p.height * W / p.width)), Image.LANCZOS), .6, 50, 2)
 bg = p.crop((0, 0, W, 60)).resize((W, H)).filter(ImageFilter.GaussianBlur(40)); bg.paste(p, (0, PHOTO_Y))
 veil = np.interp(ys, VEIL, VEIL_A)[:, None, None]
