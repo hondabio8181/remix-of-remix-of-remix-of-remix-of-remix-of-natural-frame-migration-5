@@ -191,3 +191,4 @@
 - [x] Akustik Malam Natal: nama penampil ditulis gabung "Simatakaca"
 - [x] Akustik Malam Natal: versi Story Instagram 9:16 (2160 x 3840), slide baru di Promo Bersama
 - [x] Story Akustik Malam Natal: penuh satu layar, logo di tepi atas dan kontak di tepi bawah (bukan poster feed di tengah)
+- [ ] Poster Merry Christmas gabungan: Santa lucu keluar dari postingan feed (tangan menjulur melewati kolom caption Instagram) sambil nyatok rambut; rambut nyambung dari kepala, Santa tidak melet

@@ -9,9 +9,12 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_contac
 KICKER, LEAD, TITLE = '2 2   D E S E M B E R   2 0 2 6', 'Selamat', 'Hari Ibu'
 SUB = 'Terima kasih, Ibu, untuk cinta yang tak pernah habis'
 SIGN = 'Dari keluarga GGS Beauty & GGS Barber'
-PHOTO, PHOTO_CY = 'ibu.png', .5            # photo file in COLLAB_DIR and its vertical centering (0 top, 1 bottom)
-PHOTO_DY = 400                                 # pixels the photo is moved down
+PHOTO, PHOTO_CY = os.environ.get('PHOTO', 'ibu.png'), .5            # photo file in COLLAB_DIR and its vertical centering (0 top, 1 bottom)
+PHOTO_DY = int(os.environ.get('PHOTO_DY', 400))                                 # pixels the photo is moved down
 VEIL, VEIL_A = [0, .38, .455, .505, 1], [1, .93, .6, 0, 0]     # paper strength down the poster (fraction of height, opacity)
+E = os.environ                                 # another greeting on the same layout: env KICKER, LEAD, TITLE, SUB, SIGN, VEIL, VEIL_A (comma lists)
+KICKER, LEAD, TITLE, SUB, SIGN = (E.get(k, v) for k, v in zip(('KICKER', 'LEAD', 'TITLE', 'SUB', 'SIGN'), (KICKER, LEAD, TITLE, SUB, SIGN)))
+if 'VEIL' in E: VEIL, VEIL_A = ([float(x) for x in E[k].split(',')] for k in ('VEIL', 'VEIL_A'))
 # full-bleed natural photo: paper (with the lifted header) on top melts into the photo behind the title, footer re-laid over it
 p = Image.open(DIR + PHOTO).convert('RGB'); k = max(W / p.width, H / p.height)
 p = p.resize((round(p.width * k), round(p.height * k)), Image.LANCZOS)
