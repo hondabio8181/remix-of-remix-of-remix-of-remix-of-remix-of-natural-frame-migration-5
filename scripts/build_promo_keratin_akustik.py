@@ -10,7 +10,7 @@ exec(open(os.path.join(HERE, 'build_contact_center_collab.py')).read().split('# 
 sys.path.insert(0, HERE)
 from harga_promo import harga_promo
 from pertajam_foto import tajam
-KICKER, UNTIL = 'P R O M O   A K H I R   T A H U N', 's.d. 31 Desember 2026'
+KICKER, UNTIL = 'P R O M O   H A R I   I N I', 'Hanya 25 Desember 2026'          # the owner runs this offer on the event day only: no "until year end" line here
 ITEM, ITEM_WHO, ITEM_NORMAL, ITEM_DISKON = 'Keratin Smoothing', 'Khusus Cewek', '750.000', .5
 EVENT, EVENT_SCRIPT = 'AKUSTIK & DJ', 'Malam Natal'
 DATE, TIME = 'Jumat, 25 Desember 2026', '17.00 – selesai'
@@ -18,6 +18,10 @@ WITH, OPEN = 'Bersama Simatakaca & DJ HEALZ', 'Terbuka untuk Umum'
 PHOTO, PHOTO_Y = os.environ.get('PHOTO', 'keratin.png'), 960     # photo file in COLLAB_DIR and the poster row of its top edge
 VEIL, VEIL_A = [0, 990, 1050, 1150, H], [1, 1, .6, 0, 0]          # paper strength down the poster (row, opacity)
 YELLOW, NIGHT = (255, 205, 40), (14, 12, 12)
+# performers shown as round portraits on the wall right of the owner: name, cut-out, share of its height holding the face, ring colour, centre
+ASSETS = os.path.join(HERE, '../src/assets/')
+PEOPLE = [('Simatakaca', 'ggs-si-mata-kaca-potongan.png', (.12, .30), ROSE, (1500, 1300)), ('DJ HEALZ', 'ggs-dj-potongan.png', (.03, .13), YELLOW, (1890, 1300))]
+PR = 170                                        # portrait radius
 p = Image.open(DIR + PHOTO).convert('RGB'); p = tajam(p.resize((W, round(p.height * W / p.width)), Image.LANCZOS), .6, 50, 2)
 bg = p.crop((0, 0, W, 60)).resize((W, H)).filter(ImageFilter.GaussianBlur(40)); bg.paste(p, (0, PHOTO_Y))
 veil = np.interp(ys, VEIL, VEIL_A)[:, None, None]
@@ -42,6 +46,21 @@ d.text((rx, 900), f'Rp {harga_promo(ITEM_NORMAL, ITEM_DISKON)}', font=F('dmsans'
 wt = f'{ITEM_WHO}   ·   {UNTIL}'; wf = F('dmsans', 42, 700); ww = d.textlength(wt, font=wf)
 wm = Image.new('L', (W, H), 0); ImageDraw.Draw(wm).rounded_rectangle((rx - ww / 2 - 44, 984, rx + ww / 2 + 44, 1060), radius=38, fill=255)
 shadow(img, wm, (0, 8), 12, .3); img.paste(Image.new('RGB', (W, H), ROSE), (0, 0), wm); d = ImageDraw.Draw(img); d.text((rx, 1022), wt, font=wf, fill=(255, 255, 255), anchor='mm')
+# --- performers: round portraits cut from the event poster's cut-outs, name pill under each
+for name, file, face, ring, (px, py) in PEOPLE:
+    m = Image.open(ASSETS + file).convert('RGBA'); A = np.asarray(m.getchannel('A')) > 128
+    r0, r1 = round(m.height * face[0]), round(m.height * face[1])
+    rows = [np.where(r)[0] for r in A[r0:r1]]; hx = float(np.median([(r[0] + r[-1]) / 2 for r in rows if len(r)]))
+    side = round((r1 - r0) * 1.75); bx, by = round(hx - side / 2), round(r0 - (r1 - r0) * .3)
+    sq = Image.new('RGBA', (side, side), (0, 0, 0, 0)); sq.paste(m.crop((bx, by, bx + side, by + side)), (0, 0)); sq = sq.resize((2 * PR, 2 * PR), Image.LANCZOS)
+    disc = Image.new('L', (W, H), 0); ImageDraw.Draw(disc).ellipse((px - PR - 10, py - PR - 10, px + PR + 10, py + PR + 10), fill=255)
+    shadow(img, disc, (0, 16), 24, .55, (0, 0, 0)); img.paste(Image.new('RGB', (W, H), ring), (0, 0), disc)
+    inner = Image.new('L', (4 * PR, 4 * PR), 0); ImageDraw.Draw(inner).ellipse((0, 0, 4 * PR - 1, 4 * PR - 1), fill=255); inner = inner.resize((2 * PR, 2 * PR), Image.LANCZOS)
+    face_img = Image.new('RGB', (2 * PR, 2 * PR), (44, 30, 36)); face_img.paste(sq, (0, 0), sq); img.paste(face_img, (px - PR, py - PR), inner)
+    d = ImageDraw.Draw(img); nf = F('dmsans', 46, 800); nw = d.textlength(name, font=nf); ny = py + PR + 22
+    nm = Image.new('L', (W, H), 0); ImageDraw.Draw(nm).rounded_rectangle((px - nw / 2 - 38, ny - 38, px + nw / 2 + 38, ny + 38), radius=38, fill=255)
+    shadow(img, nm, (0, 8), 12, .5, (0, 0, 0)); img.paste(Image.new('RGB', (W, H), NIGHT), (0, 0), nm); d = ImageDraw.Draw(img)
+    d.rounded_rectangle((px - nw / 2 - 38, ny - 38, px + nw / 2 + 38, ny + 38), radius=38, outline=ring, width=4); d.text((px, ny), name, font=nf, fill=(255, 250, 244), anchor='mm')
 # --- event card on the photo, above the footer: title row, then date, hours and performers
 x0, y0, x1, y1 = 70, 2262, W - 70, 2466
 cm = Image.new('L', (W, H), 0); ImageDraw.Draw(cm).rounded_rectangle((x0, y0, x1, y1), radius=58, fill=255)

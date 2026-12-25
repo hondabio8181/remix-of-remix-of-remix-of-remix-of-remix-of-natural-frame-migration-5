@@ -197,3 +197,5 @@
 - [x] Merry Christmas versi cowok (feed + Story) di Promo Bersama
 - [x] Merry Christmas Cowok: header dan footer khusus Barber
 - [x] Poster promo Keratin Smoothing 50% + acara Akustik & DJ Malam Natal (foto pemilik) di Promo Bersama
+- [x] Promo Keratin + Akustik & DJ: foto bulat dan nama Simatakaca serta DJ HEALZ
+- [x] Promo Keratin + Akustik & DJ: promo hanya hari ini (25 Desember 2026), tanpa tulisan sampai akhir tahun
